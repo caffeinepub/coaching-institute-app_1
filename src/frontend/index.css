@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design Tokens: Educational Blue & White ─────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Primary: Deep Education Blue */
+    --primary: 0.42 0.18 255;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: Light Sky Blue */
+    --secondary: 0.94 0.04 250;
+    --secondary-foreground: 0.28 0.12 255;
+
+    /* Accent: Vibrant Cobalt */
+    --accent: 0.54 0.22 262;
+    --accent-foreground: 1 0 0;
+
+    /* Background: Pure White */
+    --background: 0.99 0 0;
+    --foreground: 0.13 0.02 255;
+
+    /* Card: Slight Blue tint */
+    --card: 1 0 0;
+    --card-foreground: 0.13 0.02 255;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.13 0.02 255;
+
+    /* Muted */
+    --muted: 0.95 0.02 255;
+    --muted-foreground: 0.52 0.04 255;
+
+    /* Destructive */
+    --destructive: 0.57 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    /* Success */
+    --success: 0.56 0.16 145;
+    --success-foreground: 1 0 0;
+
+    /* Warning */
+    --warning: 0.72 0.18 55;
+    --warning-foreground: 0.13 0 0;
+
+    /* Border & Input */
+    --border: 0.88 0.03 255;
+    --input: 0.92 0.02 255;
+    --ring: 0.42 0.18 255;
+
+    /* Charts */
+    --chart-1: 0.42 0.18 255;
+    --chart-2: 0.56 0.16 145;
+    --chart-3: 0.72 0.18 55;
+    --chart-4: 0.57 0.22 27;
+    --chart-5: 0.54 0.22 320;
+
+    /* Sidebar */
+    --sidebar: 0.18 0.08 255;
+    --sidebar-foreground: 0.96 0.02 255;
+    --sidebar-primary: 0.66 0.18 255;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.28 0.1 255;
+    --sidebar-accent-foreground: 0.95 0.02 255;
+    --sidebar-border: 0.3 0.08 255;
+    --sidebar-ring: 0.66 0.18 255;
+
+    /* Phone frame */
+    --frame-bg: 0.12 0.04 255;
+    --frame-shadow: 0 30px 80px oklch(0.1 0.15 255 / 0.5);
+  }
+
+  .dark {
+    --background: 0.1 0.04 255;
+    --foreground: 0.95 0.02 255;
+
+    --card: 0.15 0.05 255;
+    --card-foreground: 0.95 0.02 255;
+
+    --popover: 0.18 0.06 255;
+    --popover-foreground: 0.95 0.02 255;
+
+    --primary: 0.66 0.18 255;
+    --primary-foreground: 0.1 0.04 255;
+
+    --secondary: 0.22 0.07 255;
+    --secondary-foreground: 0.85 0.04 255;
+
+    --muted: 0.2 0.05 255;
+    --muted-foreground: 0.62 0.05 255;
+
+    --accent: 0.54 0.22 262;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 1 0 0;
+
+    --success: 0.6 0.18 145;
+    --success-foreground: 0.1 0 0;
+
+    --warning: 0.75 0.18 60;
+    --warning-foreground: 0.1 0 0;
+
+    --border: 0.25 0.06 255;
+    --input: 0.22 0.06 255;
+    --ring: 0.66 0.18 255;
+
+    --chart-1: 0.66 0.18 255;
+    --chart-2: 0.6 0.18 145;
+    --chart-3: 0.75 0.18 60;
+    --chart-4: 0.65 0.22 25;
+    --chart-5: 0.6 0.22 320;
+
+    --sidebar: 0.08 0.04 255;
+    --sidebar-foreground: 0.92 0.02 255;
+    --sidebar-primary: 0.66 0.18 255;
+    --sidebar-primary-foreground: 0.1 0.04 255;
+    --sidebar-accent: 0.18 0.06 255;
+    --sidebar-accent-foreground: 0.92 0.02 255;
+    --sidebar-border: 0.22 0.06 255;
+    --sidebar-ring: 0.66 0.18 255;
+
+    --frame-bg: 0.06 0.03 255;
+    --frame-shadow: 0 30px 80px oklch(0.05 0.15 255 / 0.7);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Phone Frame ──────────────────────────────────────────── */
+.phone-frame-outer {
+  background: oklch(var(--frame-bg));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.phone-frame {
+  width: 390px;
+  min-height: 844px;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--frame-shadow), 0 0 0 2px oklch(0.35 0.1 255 / 0.4);
+  display: flex;
+  flex-direction: column;
+  background: oklch(var(--background));
+}
+
+/* Full screen on mobile */
+@media (max-width: 430px) {
+  .phone-frame-outer {
+    padding: 0;
+    background: oklch(var(--background));
+  }
+  .phone-frame {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+.phone-frame ::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.phone-frame ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-frame ::-webkit-scrollbar-thumb {
+  background: oklch(var(--muted-foreground) / 0.3);
+  border-radius: 99px;
+}
+
+/* ── Utilities ──────────────────────────────────────────────── */
+.subject-math { background: oklch(0.88 0.12 255); color: oklch(0.2 0.18 255); }
+.subject-science { background: oklch(0.88 0.12 145); color: oklch(0.2 0.16 145); }
+.subject-english { background: oklch(0.92 0.08 80); color: oklch(0.25 0.12 80); }
+.subject-history { background: oklch(0.9 0.1 55); color: oklch(0.25 0.15 55); }
+.subject-physics { background: oklch(0.88 0.12 290); color: oklch(0.2 0.18 290); }
+.subject-chemistry { background: oklch(0.9 0.1 320); color: oklch(0.25 0.15 320); }
+.subject-biology { background: oklch(0.88 0.12 170); color: oklch(0.2 0.16 170); }
+
+.dark .subject-math { background: oklch(0.25 0.12 255); color: oklch(0.8 0.14 255); }
+.dark .subject-science { background: oklch(0.25 0.1 145); color: oklch(0.8 0.14 145); }
+.dark .subject-english { background: oklch(0.25 0.08 80); color: oklch(0.85 0.1 80); }
+.dark .subject-history { background: oklch(0.25 0.1 55); color: oklch(0.85 0.12 55); }
+.dark .subject-physics { background: oklch(0.25 0.12 290); color: oklch(0.8 0.14 290); }
+.dark .subject-chemistry { background: oklch(0.25 0.1 320); color: oklch(0.8 0.14 320); }
+.dark .subject-biology { background: oklch(0.25 0.1 170); color: oklch(0.8 0.14 170); }
+
+.priority-high { background: oklch(0.94 0.06 25); color: oklch(0.4 0.2 25); }
+.priority-medium { background: oklch(0.94 0.08 60); color: oklch(0.4 0.2 60); }
+.priority-low { background: oklch(0.92 0.08 145); color: oklch(0.35 0.16 145); }
+
+.dark .priority-high { background: oklch(0.28 0.12 25); color: oklch(0.85 0.18 25); }
+.dark .priority-medium { background: oklch(0.28 0.12 60); color: oklch(0.85 0.16 60); }
+.dark .priority-low { background: oklch(0.25 0.1 145); color: oklch(0.8 0.14 145); }
+
+/* ── no-scrollbar utility ───────────────────────────────────── */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
